@@ -1,0 +1,7 @@
+case,estimator,pmus,voltage_rmse,median_ms,single_pmu_losses_that_break_observability
+case14,"linear, PMUs cover 1",4,0.00228337,0.0513,4
+case14,"linear, PMUs cover 2",9,0.00118434,0.0532001,0
+case14,"SCADA WLS, full plan",0,0.00189236,59.7729,0
+case118,"linear, PMUs cover 1",32,0.00136645,0.09515,32
+case118,"linear, PMUs cover 2",68,0.000628457,0.1071,0
+case118,"SCADA WLS, full plan",0,0.00108705,89.2261,0

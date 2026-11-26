@@ -1,0 +1,25 @@
+case,model,method,dt_s,max_angle_error_rad,seconds
+case14,ODE,rk4,0.005,1.01131e-07,0.103247
+case14,ODE,rk4,0.01,1.60592e-06,0.0519551
+case14,ODE,rk4,0.02,2.57024e-05,0.0340051
+case14,ODE,trapezoidal,0.005,0.000613917,0.170485
+case14,ODE,trapezoidal,0.01,0.00245429,0.13283
+case14,ODE,trapezoidal,0.02,0.00981624,0.0657446
+case14,"DAE, 30% constant power",rk4,0.005,1.43139e-07,0.924278
+case14,"DAE, 30% constant power",rk4,0.01,2.42496e-06,0.520151
+case14,"DAE, 30% constant power",rk4,0.02,4.27506e-05,0.235828
+case14,"DAE, 30% constant power",trapezoidal,0.005,0.001094,3.04101
+case14,"DAE, 30% constant power",trapezoidal,0.01,0.00438179,1.46817
+case14,"DAE, 30% constant power",trapezoidal,0.02,0.017652,0.872424
+case118,ODE,rk4,0.005,2.12197e-07,0.107461
+case118,ODE,rk4,0.01,3.37241e-06,0.0560551
+case118,ODE,rk4,0.02,5.33752e-05,0.0334858
+case118,ODE,trapezoidal,0.005,0.00056351,0.411582
+case118,ODE,trapezoidal,0.01,0.00225209,0.337626
+case118,ODE,trapezoidal,0.02,0.0089756,0.17494
+case118,"DAE, 30% constant power",rk4,0.005,2.40103e-07,1.18996
+case118,"DAE, 30% constant power",rk4,0.01,3.28605e-06,0.651907
+case118,"DAE, 30% constant power",rk4,0.02,5.26187e-05,0.389583
+case118,"DAE, 30% constant power",trapezoidal,0.005,0.000557433,3.97035
+case118,"DAE, 30% constant power",trapezoidal,0.01,0.00222692,2.08394
+case118,"DAE, 30% constant power",trapezoidal,0.02,0.00885577,0.996071

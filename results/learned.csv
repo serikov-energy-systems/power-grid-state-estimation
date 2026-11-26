@@ -1,0 +1,17 @@
+case,scenario,estimator,rmse,failed_share
+case14,clean,network,0.00222952,0
+case14,clean,WLS,0.00257146,0
+case14,30% missing,network,0.00302246,0
+case14,30% missing,WLS,0.00693678,0.13
+case14,one gross error,network,0.0223578,0
+case14,one gross error,WLS with residual test,0.00281297,0
+case14,"load 1.3 to 1.4, outside training",network,0.00573429,0
+case14,"load 1.3 to 1.4, outside training",WLS,0.00268137,0
+case118,clean,network,0.00312961,0
+case118,clean,WLS,0.00318206,0
+case118,30% missing,network,0.00758479,0
+case118,30% missing,WLS,0.0135041,0.82
+case118,one gross error,network,0.0052649,0
+case118,one gross error,WLS with residual test,0.00270363,0
+case118,"load 1.3 to 1.4, outside training",network,0.00841972,0
+case118,"load 1.3 to 1.4, outside training",WLS,0.00282638,0

@@ -1,0 +1,8 @@
+{
+  "contingencies": 354,
+  "python_subset": 30,
+  "max_abs_difference_cpp_python_s": 0.0,
+  "cct_below_0.2s": 122,
+  "median_cct_s": 0.328125,
+  "min_cct_s": 0.029296875
+}

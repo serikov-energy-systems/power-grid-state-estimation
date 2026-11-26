@@ -1,0 +1,22 @@
+[project]
+name = "gridse"
+version = "0.1.0"
+description = "Power system state estimation, bad data detection, PMU placement, voltage stability, dynamics and damping control on IEEE test cases"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.13", "pandas>=2.2", "matplotlib>=3.9", "scikit-learn>=1.5", "highspy>=1.7", "pandapower>=3.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+filterwarnings = ["ignore::DeprecationWarning"]

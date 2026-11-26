@@ -1,0 +1,10 @@
+kernel,processes_or_threads,seconds,speedup_against_one_thread
+C++ OpenMP,1,13.28,1
+C++ OpenMP,2,8.22,1.616
+C++ OpenMP,4,5.53,2.402
+C++ OpenMP,8,4.448,2.987
+C++ MPI,1,12.97,1.025
+C++ MPI,2,8.389,1.584
+C++ MPI,4,5.845,2.273
+"Python (NumPy), one process, extrapolated",1,99.58,0.1334
+"Python (NumPy), four processes, extrapolated",4,78.03,0.1702
