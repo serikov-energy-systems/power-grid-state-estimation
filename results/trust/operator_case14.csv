@@ -1,0 +1,81 @@
+case,lines,extra_load,seed,mode,steps,overloaded,attacked,largest_shift_degrees,missed,missed_under_attack,needless,alarm_share,alarm_under_attack
+case14,all lines,0.1,0,trust the estimate,1344,5,23,0.2901,4,4,29,0.0238,0.1304
+case14,all lines,0.1,0,"J, then PMU",1344,5,23,0.2901,4,4,30,0.0238,0.1304
+case14,all lines,0.1,0,"combined, then PMU",1344,5,23,0.2901,4,4,29,0.0238,0.1304
+case14,all lines,0.1,0,always PMU,1344,5,23,0.2901,3,3,84,0.0238,0.1304
+case14,all lines,0.1,1,trust the estimate,1344,4,16,0.2239,1,0,27,0.0179,0.0
+case14,all lines,0.1,1,"J, then PMU",1344,4,16,0.2239,1,0,27,0.0179,0.0
+case14,all lines,0.1,1,"combined, then PMU",1344,4,16,0.2239,1,0,28,0.0179,0.0
+case14,all lines,0.1,1,always PMU,1344,4,16,0.2239,0,0,85,0.0179,0.0
+case14,all lines,0.1,2,trust the estimate,1344,7,20,0.2615,6,5,27,0.0149,0.1
+case14,all lines,0.1,2,"J, then PMU",1344,7,20,0.2615,6,5,29,0.0149,0.1
+case14,all lines,0.1,2,"combined, then PMU",1344,7,20,0.2615,6,5,28,0.0149,0.1
+case14,all lines,0.1,2,always PMU,1344,7,20,0.2615,2,2,92,0.0149,0.1
+case14,all lines,0.1,3,trust the estimate,1344,4,13,0.2079,2,0,25,0.0171,0.0769
+case14,all lines,0.1,3,"J, then PMU",1344,4,13,0.2079,2,0,27,0.0171,0.0769
+case14,all lines,0.1,3,"combined, then PMU",1344,4,13,0.2079,2,0,24,0.0171,0.0769
+case14,all lines,0.1,3,always PMU,1344,4,13,0.2079,2,0,90,0.0171,0.0769
+case14,all lines,0.1,4,trust the estimate,1344,1,1,0.1292,1,0,34,0.0171,0.0
+case14,all lines,0.1,4,"J, then PMU",1344,1,1,0.1292,1,0,34,0.0171,0.0
+case14,all lines,0.1,4,"combined, then PMU",1344,1,1,0.1292,1,0,34,0.0171,0.0
+case14,all lines,0.1,4,always PMU,1344,1,1,0.1292,0,0,82,0.0171,0.0
+case14,all lines,0.2,0,trust the estimate,1344,52,60,0.6368,41,35,50,0.0551,0.4
+case14,all lines,0.2,0,"J, then PMU",1344,52,60,0.6368,41,35,50,0.0551,0.4
+case14,all lines,0.2,0,"combined, then PMU",1344,52,60,0.6368,37,31,60,0.0551,0.4
+case14,all lines,0.2,0,always PMU,1344,52,60,0.6368,31,21,119,0.0551,0.4
+case14,all lines,0.2,1,trust the estimate,1344,66,48,0.3963,53,33,63,0.0439,0.3542
+case14,all lines,0.2,1,"J, then PMU",1344,66,48,0.3963,53,33,63,0.0439,0.3542
+case14,all lines,0.2,1,"combined, then PMU",1344,66,48,0.3963,47,27,60,0.0439,0.3542
+case14,all lines,0.2,1,always PMU,1344,66,48,0.3963,47,22,116,0.0439,0.3542
+case14,all lines,0.2,2,trust the estimate,1344,61,56,0.4438,54,39,60,0.0432,0.2857
+case14,all lines,0.2,2,"J, then PMU",1344,61,56,0.4438,54,39,61,0.0432,0.2857
+case14,all lines,0.2,2,"combined, then PMU",1344,61,56,0.4438,48,33,62,0.0432,0.2857
+case14,all lines,0.2,2,always PMU,1344,61,56,0.4438,43,25,123,0.0432,0.2857
+case14,all lines,0.2,3,trust the estimate,1344,58,42,0.8105,46,25,47,0.0379,0.2619
+case14,all lines,0.2,3,"J, then PMU",1344,58,42,0.8105,46,25,49,0.0379,0.2619
+case14,all lines,0.2,3,"combined, then PMU",1344,58,42,0.8105,42,21,52,0.0379,0.2619
+case14,all lines,0.2,3,always PMU,1344,58,42,0.8105,41,20,126,0.0379,0.2619
+case14,all lines,0.2,4,trust the estimate,1344,43,17,0.2476,36,7,58,0.0394,0.2941
+case14,all lines,0.2,4,"J, then PMU",1344,43,17,0.2476,36,7,58,0.0394,0.2941
+case14,all lines,0.2,4,"combined, then PMU",1344,43,17,0.2476,33,7,61,0.0394,0.2941
+case14,all lines,0.2,4,always PMU,1344,43,17,0.2476,29,6,125,0.0394,0.2941
+case14,monitored lines,0.1,0,trust the estimate,1344,1,2,0.1329,1,0,0,0.0223,0.0
+case14,monitored lines,0.1,0,"J, then PMU",1344,1,2,0.1329,1,0,0,0.0223,0.0
+case14,monitored lines,0.1,0,"combined, then PMU",1344,1,2,0.1329,1,0,0,0.0223,0.0
+case14,monitored lines,0.1,0,always PMU,1344,1,2,0.1329,0,0,3,0.0223,0.0
+case14,monitored lines,0.1,1,trust the estimate,1344,0,1,0.1198,0,0,0,0.0179,0.0
+case14,monitored lines,0.1,1,"J, then PMU",1344,0,1,0.1198,0,0,0,0.0179,0.0
+case14,monitored lines,0.1,1,"combined, then PMU",1344,0,1,0.1198,0,0,0,0.0179,0.0
+case14,monitored lines,0.1,1,always PMU,1344,0,1,0.1198,0,0,0,0.0179,0.0
+case14,monitored lines,0.1,2,trust the estimate,1344,1,1,0.3085,1,0,0,0.0156,1.0
+case14,monitored lines,0.1,2,"J, then PMU",1344,1,1,0.3085,1,0,0,0.0156,1.0
+case14,monitored lines,0.1,2,"combined, then PMU",1344,1,1,0.3085,1,0,1,0.0156,1.0
+case14,monitored lines,0.1,2,always PMU,1344,1,1,0.3085,1,0,1,0.0156,1.0
+case14,monitored lines,0.1,3,trust the estimate,1344,0,0,0.0,0,0,0,0.0179,
+case14,monitored lines,0.1,3,"J, then PMU",1344,0,0,0.0,0,0,0,0.0179,
+case14,monitored lines,0.1,3,"combined, then PMU",1344,0,0,0.0,0,0,0,0.0179,
+case14,monitored lines,0.1,3,always PMU,1344,0,0,0.0,0,0,1,0.0179,
+case14,monitored lines,0.1,4,trust the estimate,1344,0,0,0.0,0,0,0,0.0171,
+case14,monitored lines,0.1,4,"J, then PMU",1344,0,0,0.0,0,0,0,0.0171,
+case14,monitored lines,0.1,4,"combined, then PMU",1344,0,0,0.0,0,0,0,0.0171,
+case14,monitored lines,0.1,4,always PMU,1344,0,0,0.0,0,0,1,0.0171,
+case14,monitored lines,0.2,0,trust the estimate,1344,42,36,0.987,31,30,16,0.0685,0.9444
+case14,monitored lines,0.2,0,"J, then PMU",1344,42,36,0.987,31,30,16,0.0685,0.9444
+case14,monitored lines,0.2,0,"combined, then PMU",1344,42,36,0.987,14,13,17,0.0685,0.9444
+case14,monitored lines,0.2,0,always PMU,1344,42,36,0.987,17,13,27,0.0685,0.9444
+case14,monitored lines,0.2,1,trust the estimate,1344,49,34,0.8619,41,29,26,0.7076,1.0
+case14,monitored lines,0.2,1,"J, then PMU",1344,49,34,0.8619,41,29,26,0.7076,1.0
+case14,monitored lines,0.2,1,"combined, then PMU",1344,49,34,0.8619,23,11,25,0.7076,1.0
+case14,monitored lines,0.2,1,always PMU,1344,49,34,0.8619,25,11,27,0.7076,1.0
+case14,monitored lines,0.2,2,trust the estimate,1344,49,38,0.9153,43,32,19,0.0565,0.8158
+case14,monitored lines,0.2,2,"J, then PMU",1344,49,38,0.9153,43,32,19,0.0565,0.8158
+case14,monitored lines,0.2,2,"combined, then PMU",1344,49,38,0.9153,24,13,22,0.0565,0.8158
+case14,monitored lines,0.2,2,always PMU,1344,49,38,0.9153,18,11,25,0.0565,0.8158
+case14,monitored lines,0.2,3,trust the estimate,1344,45,30,0.8105,29,23,16,0.7723,0.9667
+case14,monitored lines,0.2,3,"J, then PMU",1344,45,30,0.8105,29,23,16,0.7723,0.9667
+case14,monitored lines,0.2,3,"combined, then PMU",1344,45,30,0.8105,13,9,29,0.7723,0.9667
+case14,monitored lines,0.2,3,always PMU,1344,45,30,0.8105,17,9,29,0.7723,0.9667
+case14,monitored lines,0.2,4,trust the estimate,1344,27,5,0.537,17,5,15,0.0402,0.8
+case14,monitored lines,0.2,4,"J, then PMU",1344,27,5,0.537,17,5,14,0.0402,0.8
+case14,monitored lines,0.2,4,"combined, then PMU",1344,27,5,0.537,16,4,15,0.0402,0.8
+case14,monitored lines,0.2,4,always PMU,1344,27,5,0.537,19,4,31,0.0402,0.8

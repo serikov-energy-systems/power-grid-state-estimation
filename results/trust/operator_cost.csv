@@ -1,0 +1,493 @@
+case,extra_load,mode,ratio,cost_per_1000_steps
+case14,0.2,trust the estimate,1.0,37.649
+case14,0.2,trust the estimate,1.122,40.572
+case14,0.2,trust the estimate,1.259,43.852
+case14,0.2,trust the estimate,1.413,47.533
+case14,0.2,trust the estimate,1.585,51.662
+case14,0.2,trust the estimate,1.778,56.295
+case14,0.2,trust the estimate,1.995,61.494
+case14,0.2,trust the estimate,2.239,67.327
+case14,0.2,trust the estimate,2.512,73.871
+case14,0.2,trust the estimate,2.818,81.214
+case14,0.2,trust the estimate,3.162,89.453
+case14,0.2,trust the estimate,3.548,98.698
+case14,0.2,trust the estimate,3.981,109.07
+case14,0.2,trust the estimate,4.467,120.708
+case14,0.2,trust the estimate,5.012,133.767
+case14,0.2,trust the estimate,5.623,148.418
+case14,0.2,trust the estimate,6.31,164.857
+case14,0.2,trust the estimate,7.079,183.302
+case14,0.2,trust the estimate,7.943,203.998
+case14,0.2,trust the estimate,8.913,227.219
+case14,0.2,trust the estimate,10.0,253.274
+case14,0.2,trust the estimate,11.22,282.507
+case14,0.2,trust the estimate,12.589,315.308
+case14,0.2,trust the estimate,14.125,352.111
+case14,0.2,trust the estimate,15.849,393.404
+case14,0.2,trust the estimate,17.783,439.737
+case14,0.2,trust the estimate,19.953,491.722
+case14,0.2,trust the estimate,22.387,550.051
+case14,0.2,trust the estimate,25.119,615.497
+case14,0.2,trust the estimate,28.184,688.928
+case14,0.2,trust the estimate,31.623,771.319
+case14,0.2,trust the estimate,35.481,863.764
+case14,0.2,trust the estimate,39.811,967.489
+case14,0.2,trust the estimate,44.668,1083.87
+case14,0.2,trust the estimate,50.119,1214.452
+case14,0.2,trust the estimate,56.234,1360.967
+case14,0.2,trust the estimate,63.096,1525.359
+case14,0.2,trust the estimate,70.795,1709.811
+case14,0.2,trust the estimate,79.433,1916.769
+case14,0.2,trust the estimate,89.125,2148.979
+case14,0.2,trust the estimate,100.0,2409.524
+case14,0.2,"J, then PMU",1.0,37.5
+case14,0.2,"J, then PMU",1.122,40.423
+case14,0.2,"J, then PMU",1.259,43.703
+case14,0.2,"J, then PMU",1.413,47.384
+case14,0.2,"J, then PMU",1.585,51.513
+case14,0.2,"J, then PMU",1.778,56.146
+case14,0.2,"J, then PMU",1.995,61.345
+case14,0.2,"J, then PMU",2.239,67.178
+case14,0.2,"J, then PMU",2.512,73.722
+case14,0.2,"J, then PMU",2.818,81.065
+case14,0.2,"J, then PMU",3.162,89.305
+case14,0.2,"J, then PMU",3.548,98.549
+case14,0.2,"J, then PMU",3.981,108.922
+case14,0.2,"J, then PMU",4.467,120.56
+case14,0.2,"J, then PMU",5.012,133.618
+case14,0.2,"J, then PMU",5.623,148.269
+case14,0.2,"J, then PMU",6.31,164.709
+case14,0.2,"J, then PMU",7.079,183.154
+case14,0.2,"J, then PMU",7.943,203.849
+case14,0.2,"J, then PMU",8.913,227.071
+case14,0.2,"J, then PMU",10.0,253.125
+case14,0.2,"J, then PMU",11.22,282.359
+case14,0.2,"J, then PMU",12.589,315.159
+case14,0.2,"J, then PMU",14.125,351.962
+case14,0.2,"J, then PMU",15.849,393.256
+case14,0.2,"J, then PMU",17.783,439.588
+case14,0.2,"J, then PMU",19.953,491.573
+case14,0.2,"J, then PMU",22.387,549.902
+case14,0.2,"J, then PMU",25.119,615.348
+case14,0.2,"J, then PMU",28.184,688.779
+case14,0.2,"J, then PMU",31.623,771.171
+case14,0.2,"J, then PMU",35.481,863.615
+case14,0.2,"J, then PMU",39.811,967.34
+case14,0.2,"J, then PMU",44.668,1083.721
+case14,0.2,"J, then PMU",50.119,1214.303
+case14,0.2,"J, then PMU",56.234,1360.818
+case14,0.2,"J, then PMU",63.096,1525.21
+case14,0.2,"J, then PMU",70.795,1709.662
+case14,0.2,"J, then PMU",79.433,1916.62
+case14,0.2,"J, then PMU",89.125,2148.83
+case14,0.2,"J, then PMU",100.0,2409.375
+case14,0.2,"combined, then PMU",1.0,29.464
+case14,0.2,"combined, then PMU",1.122,31.098
+case14,0.2,"combined, then PMU",1.259,32.932
+case14,0.2,"combined, then PMU",1.413,34.989
+case14,0.2,"combined, then PMU",1.585,37.298
+case14,0.2,"combined, then PMU",1.778,39.888
+case14,0.2,"combined, then PMU",1.995,42.794
+case14,0.2,"combined, then PMU",2.239,46.054
+case14,0.2,"combined, then PMU",2.512,49.713
+case14,0.2,"combined, then PMU",2.818,53.818
+case14,0.2,"combined, then PMU",3.162,58.423
+case14,0.2,"combined, then PMU",3.548,63.591
+case14,0.2,"combined, then PMU",3.981,69.389
+case14,0.2,"combined, then PMU",4.467,75.895
+case14,0.2,"combined, then PMU",5.012,83.195
+case14,0.2,"combined, then PMU",5.623,91.385
+case14,0.2,"combined, then PMU",6.31,100.575
+case14,0.2,"combined, then PMU",7.079,110.886
+case14,0.2,"combined, then PMU",7.943,122.455
+case14,0.2,"combined, then PMU",8.913,135.435
+case14,0.2,"combined, then PMU",10.0,150.0
+case14,0.2,"combined, then PMU",11.22,166.342
+case14,0.2,"combined, then PMU",12.589,184.678
+case14,0.2,"combined, then PMU",14.125,205.251
+case14,0.2,"combined, then PMU",15.849,228.334
+case14,0.2,"combined, then PMU",17.783,254.234
+case14,0.2,"combined, then PMU",19.953,283.294
+case14,0.2,"combined, then PMU",22.387,315.9
+case14,0.2,"combined, then PMU",25.119,352.485
+case14,0.2,"combined, then PMU",28.184,393.533
+case14,0.2,"combined, then PMU",31.623,439.591
+case14,0.2,"combined, then PMU",35.481,491.268
+case14,0.2,"combined, then PMU",39.811,549.251
+case14,0.2,"combined, then PMU",44.668,614.308
+case14,0.2,"combined, then PMU",50.119,687.304
+case14,0.2,"combined, then PMU",56.234,769.207
+case14,0.2,"combined, then PMU",63.096,861.104
+case14,0.2,"combined, then PMU",70.795,964.213
+case14,0.2,"combined, then PMU",79.433,1079.904
+case14,0.2,"combined, then PMU",89.125,1209.711
+case14,0.2,"combined, then PMU",100.0,1355.357
+case14,0.2,always PMU,1.0,34.97
+case14,0.2,always PMU,1.122,36.713
+case14,0.2,always PMU,1.259,38.669
+case14,0.2,always PMU,1.413,40.864
+case14,0.2,always PMU,1.585,43.326
+case14,0.2,always PMU,1.778,46.089
+case14,0.2,always PMU,1.995,49.188
+case14,0.2,always PMU,2.239,52.666
+case14,0.2,always PMU,2.512,56.569
+case14,0.2,always PMU,2.818,60.947
+case14,0.2,always PMU,3.162,65.86
+case14,0.2,always PMU,3.548,71.372
+case14,0.2,always PMU,3.981,77.557
+case14,0.2,always PMU,4.467,84.496
+case14,0.2,always PMU,5.012,92.283
+case14,0.2,always PMU,5.623,101.019
+case14,0.2,always PMU,6.31,110.821
+case14,0.2,always PMU,7.079,121.82
+case14,0.2,always PMU,7.943,134.16
+case14,0.2,always PMU,8.913,148.006
+case14,0.2,always PMU,10.0,163.542
+case14,0.2,always PMU,11.22,180.973
+case14,0.2,always PMU,12.589,200.531
+case14,0.2,always PMU,14.125,222.476
+case14,0.2,always PMU,15.849,247.098
+case14,0.2,always PMU,17.783,274.724
+case14,0.2,always PMU,19.953,305.722
+case14,0.2,always PMU,22.387,340.502
+case14,0.2,always PMU,25.119,379.525
+case14,0.2,always PMU,28.184,423.311
+case14,0.2,always PMU,31.623,472.438
+case14,0.2,always PMU,35.481,527.561
+case14,0.2,always PMU,39.811,589.409
+case14,0.2,always PMU,44.668,658.804
+case14,0.2,always PMU,50.119,736.666
+case14,0.2,always PMU,56.234,824.029
+case14,0.2,always PMU,63.096,922.052
+case14,0.2,always PMU,70.795,1032.036
+case14,0.2,always PMU,79.433,1155.439
+case14,0.2,always PMU,89.125,1293.9
+case14,0.2,always PMU,100.0,1449.256
+case118,0.1,trust the estimate,1.0,16.927
+case118,0.1,trust the estimate,1.122,17.948
+case118,0.1,trust the estimate,1.259,19.094
+case118,0.1,trust the estimate,1.413,20.38
+case118,0.1,trust the estimate,1.585,21.823
+case118,0.1,trust the estimate,1.778,23.442
+case118,0.1,trust the estimate,1.995,25.258
+case118,0.1,trust the estimate,2.239,27.296
+case118,0.1,trust the estimate,2.512,29.582
+case118,0.1,trust the estimate,2.818,32.148
+case118,0.1,trust the estimate,3.162,35.027
+case118,0.1,trust the estimate,3.548,38.256
+case118,0.1,trust the estimate,3.981,41.88
+case118,0.1,trust the estimate,4.467,45.946
+case118,0.1,trust the estimate,5.012,50.509
+case118,0.1,trust the estimate,5.623,55.628
+case118,0.1,trust the estimate,6.31,61.371
+case118,0.1,trust the estimate,7.079,67.815
+case118,0.1,trust the estimate,7.943,75.046
+case118,0.1,trust the estimate,8.913,83.159
+case118,0.1,trust the estimate,10.0,92.262
+case118,0.1,trust the estimate,11.22,102.476
+case118,0.1,trust the estimate,12.589,113.935
+case118,0.1,trust the estimate,14.125,126.794
+case118,0.1,trust the estimate,15.849,141.221
+case118,0.1,trust the estimate,17.783,157.408
+case118,0.1,trust the estimate,19.953,175.571
+case118,0.1,trust the estimate,22.387,195.95
+case118,0.1,trust the estimate,25.119,218.815
+case118,0.1,trust the estimate,28.184,244.47
+case118,0.1,trust the estimate,31.623,273.256
+case118,0.1,trust the estimate,35.481,305.554
+case118,0.1,trust the estimate,39.811,341.794
+case118,0.1,trust the estimate,44.668,382.455
+case118,0.1,trust the estimate,50.119,428.077
+case118,0.1,trust the estimate,56.234,479.266
+case118,0.1,trust the estimate,63.096,536.702
+case118,0.1,trust the estimate,70.795,601.145
+case118,0.1,trust the estimate,79.433,673.452
+case118,0.1,trust the estimate,89.125,754.581
+case118,0.1,trust the estimate,100.0,845.61
+case118,0.1,"J, then PMU",1.0,17.671
+case118,0.1,"J, then PMU",1.122,18.692
+case118,0.1,"J, then PMU",1.259,19.838
+case118,0.1,"J, then PMU",1.413,21.124
+case118,0.1,"J, then PMU",1.585,22.567
+case118,0.1,"J, then PMU",1.778,24.186
+case118,0.1,"J, then PMU",1.995,26.002
+case118,0.1,"J, then PMU",2.239,28.04
+case118,0.1,"J, then PMU",2.512,30.326
+case118,0.1,"J, then PMU",2.818,32.892
+case118,0.1,"J, then PMU",3.162,35.771
+case118,0.1,"J, then PMU",3.548,39.0
+case118,0.1,"J, then PMU",3.981,42.624
+case118,0.1,"J, then PMU",4.467,46.69
+case118,0.1,"J, then PMU",5.012,51.253
+case118,0.1,"J, then PMU",5.623,56.372
+case118,0.1,"J, then PMU",6.31,62.115
+case118,0.1,"J, then PMU",7.079,68.559
+case118,0.1,"J, then PMU",7.943,75.79
+case118,0.1,"J, then PMU",8.913,83.903
+case118,0.1,"J, then PMU",10.0,93.006
+case118,0.1,"J, then PMU",11.22,103.22
+case118,0.1,"J, then PMU",12.589,114.679
+case118,0.1,"J, then PMU",14.125,127.538
+case118,0.1,"J, then PMU",15.849,141.965
+case118,0.1,"J, then PMU",17.783,158.152
+case118,0.1,"J, then PMU",19.953,176.315
+case118,0.1,"J, then PMU",22.387,196.694
+case118,0.1,"J, then PMU",25.119,219.559
+case118,0.1,"J, then PMU",28.184,245.214
+case118,0.1,"J, then PMU",31.623,274.0
+case118,0.1,"J, then PMU",35.481,306.298
+case118,0.1,"J, then PMU",39.811,342.538
+case118,0.1,"J, then PMU",44.668,383.199
+case118,0.1,"J, then PMU",50.119,428.821
+case118,0.1,"J, then PMU",56.234,480.01
+case118,0.1,"J, then PMU",63.096,537.446
+case118,0.1,"J, then PMU",70.795,601.889
+case118,0.1,"J, then PMU",79.433,674.196
+case118,0.1,"J, then PMU",89.125,755.325
+case118,0.1,"J, then PMU",100.0,846.354
+case118,0.1,"combined, then PMU",1.0,16.183
+case118,0.1,"combined, then PMU",1.122,16.841
+case118,0.1,"combined, then PMU",1.259,17.58
+case118,0.1,"combined, then PMU",1.413,18.408
+case118,0.1,"combined, then PMU",1.585,19.338
+case118,0.1,"combined, then PMU",1.778,20.381
+case118,0.1,"combined, then PMU",1.995,21.552
+case118,0.1,"combined, then PMU",2.239,22.865
+case118,0.1,"combined, then PMU",2.512,24.339
+case118,0.1,"combined, then PMU",2.818,25.992
+case118,0.1,"combined, then PMU",3.162,27.847
+case118,0.1,"combined, then PMU",3.548,29.929
+case118,0.1,"combined, then PMU",3.981,32.264
+case118,0.1,"combined, then PMU",4.467,34.884
+case118,0.1,"combined, then PMU",5.012,37.824
+case118,0.1,"combined, then PMU",5.623,41.123
+case118,0.1,"combined, then PMU",6.31,44.825
+case118,0.1,"combined, then PMU",7.079,48.978
+case118,0.1,"combined, then PMU",7.943,53.637
+case118,0.1,"combined, then PMU",8.913,58.866
+case118,0.1,"combined, then PMU",10.0,64.732
+case118,0.1,"combined, then PMU",11.22,71.314
+case118,0.1,"combined, then PMU",12.589,78.699
+case118,0.1,"combined, then PMU",14.125,86.986
+case118,0.1,"combined, then PMU",15.849,96.283
+case118,0.1,"combined, then PMU",17.783,106.715
+case118,0.1,"combined, then PMU",19.953,118.42
+case118,0.1,"combined, then PMU",22.387,131.553
+case118,0.1,"combined, then PMU",25.119,146.289
+case118,0.1,"combined, then PMU",28.184,162.822
+case118,0.1,"combined, then PMU",31.623,181.373
+case118,0.1,"combined, then PMU",35.481,202.187
+case118,0.1,"combined, then PMU",39.811,225.541
+case118,0.1,"combined, then PMU",44.668,251.745
+case118,0.1,"combined, then PMU",50.119,281.146
+case118,0.1,"combined, then PMU",56.234,314.135
+case118,0.1,"combined, then PMU",63.096,351.149
+case118,0.1,"combined, then PMU",70.795,392.679
+case118,0.1,"combined, then PMU",79.433,439.277
+case118,0.1,"combined, then PMU",89.125,491.56
+case118,0.1,"combined, then PMU",100.0,550.223
+case118,0.1,always PMU,1.0,56.548
+case118,0.1,always PMU,1.122,57.047
+case118,0.1,always PMU,1.259,57.607
+case118,0.1,always PMU,1.413,58.236
+case118,0.1,always PMU,1.585,58.941
+case118,0.1,always PMU,1.778,59.733
+case118,0.1,always PMU,1.995,60.62
+case118,0.1,always PMU,2.239,61.617
+case118,0.1,always PMU,2.512,62.735
+case118,0.1,always PMU,2.818,63.989
+case118,0.1,always PMU,3.162,65.396
+case118,0.1,always PMU,3.548,66.975
+case118,0.1,always PMU,3.981,68.747
+case118,0.1,always PMU,4.467,70.735
+case118,0.1,always PMU,5.012,72.965
+case118,0.1,always PMU,5.623,75.468
+case118,0.1,always PMU,6.31,78.276
+case118,0.1,always PMU,7.079,81.426
+case118,0.1,always PMU,7.943,84.961
+case118,0.1,always PMU,8.913,88.928
+case118,0.1,always PMU,10.0,93.378
+case118,0.1,always PMU,11.22,98.371
+case118,0.1,always PMU,12.589,103.974
+case118,0.1,always PMU,14.125,110.26
+case118,0.1,always PMU,15.849,117.313
+case118,0.1,always PMU,17.783,125.227
+case118,0.1,always PMU,19.953,134.107
+case118,0.1,always PMU,22.387,144.07
+case118,0.1,always PMU,25.119,155.248
+case118,0.1,always PMU,28.184,167.791
+case118,0.1,always PMU,31.623,181.864
+case118,0.1,always PMU,35.481,197.654
+case118,0.1,always PMU,39.811,215.371
+case118,0.1,always PMU,44.668,235.25
+case118,0.1,always PMU,50.119,257.554
+case118,0.1,always PMU,56.234,282.58
+case118,0.1,always PMU,63.096,310.66
+case118,0.1,always PMU,70.795,342.165
+case118,0.1,always PMU,79.433,377.515
+case118,0.1,always PMU,89.125,417.179
+case118,0.1,always PMU,100.0,461.682
+case118,0.2,trust the estimate,1.0,101.19
+case118,0.2,trust the estimate,1.122,107.251
+case118,0.2,trust the estimate,1.259,114.05
+case118,0.2,trust the estimate,1.413,121.679
+case118,0.2,trust the estimate,1.585,130.239
+case118,0.2,trust the estimate,1.778,139.844
+case118,0.2,trust the estimate,1.995,150.62
+case118,0.2,trust the estimate,2.239,162.712
+case118,0.2,trust the estimate,2.512,176.279
+case118,0.2,trust the estimate,2.818,191.501
+case118,0.2,trust the estimate,3.162,208.58
+case118,0.2,trust the estimate,3.548,227.744
+case118,0.2,trust the estimate,3.981,249.246
+case118,0.2,trust the estimate,4.467,273.372
+case118,0.2,trust the estimate,5.012,300.441
+case118,0.2,trust the estimate,5.623,330.813
+case118,0.2,trust the estimate,6.31,364.891
+case118,0.2,trust the estimate,7.079,403.128
+case118,0.2,trust the estimate,7.943,446.03
+case118,0.2,trust the estimate,8.913,494.167
+case118,0.2,trust the estimate,10.0,548.177
+case118,0.2,trust the estimate,11.22,608.778
+case118,0.2,trust the estimate,12.589,676.773
+case118,0.2,trust the estimate,14.125,753.065
+case118,0.2,trust the estimate,15.849,838.665
+case118,0.2,trust the estimate,17.783,934.711
+case118,0.2,trust the estimate,19.953,1042.476
+case118,0.2,trust the estimate,22.387,1163.39
+case118,0.2,trust the estimate,25.119,1299.058
+case118,0.2,trust the estimate,28.184,1451.28
+case118,0.2,trust the estimate,31.623,1622.076
+case118,0.2,trust the estimate,35.481,1813.712
+case118,0.2,trust the estimate,39.811,2028.732
+case118,0.2,trust the estimate,44.668,2269.987
+case118,0.2,trust the estimate,50.119,2540.681
+case118,0.2,trust the estimate,56.234,2844.404
+case118,0.2,trust the estimate,63.096,3185.186
+case118,0.2,trust the estimate,70.795,3567.551
+case118,0.2,trust the estimate,79.433,3996.571
+case118,0.2,trust the estimate,89.125,4477.939
+case118,0.2,trust the estimate,100.0,5018.043
+case118,0.2,"J, then PMU",1.0,101.749
+case118,0.2,"J, then PMU",1.122,107.831
+case118,0.2,"J, then PMU",1.259,114.656
+case118,0.2,"J, then PMU",1.413,122.314
+case118,0.2,"J, then PMU",1.585,130.906
+case118,0.2,"J, then PMU",1.778,140.547
+case118,0.2,"J, then PMU",1.995,151.364
+case118,0.2,"J, then PMU",2.239,163.5
+case118,0.2,"J, then PMU",2.512,177.118
+case118,0.2,"J, then PMU",2.818,192.397
+case118,0.2,"J, then PMU",3.162,209.541
+case118,0.2,"J, then PMU",3.548,228.776
+case118,0.2,"J, then PMU",3.981,250.358
+case118,0.2,"J, then PMU",4.467,274.574
+case118,0.2,"J, then PMU",5.012,301.745
+case118,0.2,"J, then PMU",5.623,332.231
+case118,0.2,"J, then PMU",6.31,366.437
+case118,0.2,"J, then PMU",7.079,404.817
+case118,0.2,"J, then PMU",7.943,447.879
+case118,0.2,"J, then PMU",8.913,496.197
+case118,0.2,"J, then PMU",10.0,550.409
+case118,0.2,"J, then PMU",11.22,611.237
+case118,0.2,"J, then PMU",12.589,679.487
+case118,0.2,"J, then PMU",14.125,756.064
+case118,0.2,"J, then PMU",15.849,841.985
+case118,0.2,"J, then PMU",17.783,938.391
+case118,0.2,"J, then PMU",19.953,1046.559
+case118,0.2,"J, then PMU",22.387,1167.926
+case118,0.2,"J, then PMU",25.119,1304.103
+case118,0.2,"J, then PMU",28.184,1456.895
+case118,0.2,"J, then PMU",31.623,1628.33
+case118,0.2,"J, then PMU",35.481,1820.684
+case118,0.2,"J, then PMU",39.811,2036.509
+case118,0.2,"J, then PMU",44.668,2278.668
+case118,0.2,"J, then PMU",50.119,2550.375
+case118,0.2,"J, then PMU",56.234,2855.236
+case118,0.2,"J, then PMU",63.096,3197.295
+case118,0.2,"J, then PMU",70.795,3581.091
+case118,0.2,"J, then PMU",79.433,4011.718
+case118,0.2,"J, then PMU",89.125,4494.889
+case118,0.2,"J, then PMU",100.0,5037.016
+case118,0.2,"combined, then PMU",1.0,109.375
+case118,0.2,"combined, then PMU",1.122,115.208
+case118,0.2,"combined, then PMU",1.259,121.753
+case118,0.2,"combined, then PMU",1.413,129.096
+case118,0.2,"combined, then PMU",1.585,137.336
+case118,0.2,"combined, then PMU",1.778,146.581
+case118,0.2,"combined, then PMU",1.995,156.954
+case118,0.2,"combined, then PMU",2.239,168.592
+case118,0.2,"combined, then PMU",2.512,181.651
+case118,0.2,"combined, then PMU",2.818,196.303
+case118,0.2,"combined, then PMU",3.162,212.743
+case118,0.2,"combined, then PMU",3.548,231.189
+case118,0.2,"combined, then PMU",3.981,251.885
+case118,0.2,"combined, then PMU",4.467,275.107
+case118,0.2,"combined, then PMU",5.012,301.163
+case118,0.2,"combined, then PMU",5.623,330.398
+case118,0.2,"combined, then PMU",6.31,363.199
+case118,0.2,"combined, then PMU",7.079,400.004
+case118,0.2,"combined, then PMU",7.943,441.299
+case118,0.2,"combined, then PMU",8.913,487.633
+case118,0.2,"combined, then PMU",10.0,539.621
+case118,0.2,"combined, then PMU",11.22,597.952
+case118,0.2,"combined, then PMU",12.589,663.4
+case118,0.2,"combined, then PMU",14.125,736.834
+case118,0.2,"combined, then PMU",15.849,819.229
+case118,0.2,"combined, then PMU",17.783,911.677
+case118,0.2,"combined, then PMU",19.953,1015.406
+case118,0.2,"combined, then PMU",22.387,1131.792
+case118,0.2,"combined, then PMU",25.119,1262.379
+case118,0.2,"combined, then PMU",28.184,1408.9
+case118,0.2,"combined, then PMU",31.623,1573.299
+case118,0.2,"combined, then PMU",35.481,1757.757
+case118,0.2,"combined, then PMU",39.811,1964.724
+case118,0.2,"combined, then PMU",44.668,2196.944
+case118,0.2,"combined, then PMU",50.119,2457.498
+case118,0.2,"combined, then PMU",56.234,2749.846
+case118,0.2,"combined, then PMU",63.096,3077.865
+case118,0.2,"combined, then PMU",70.795,3445.909
+case118,0.2,"combined, then PMU",79.433,3858.861
+case118,0.2,"combined, then PMU",89.125,4322.2
+case118,0.2,"combined, then PMU",100.0,4842.076
+case118,0.2,always PMU,1.0,141.183
+case118,0.2,always PMU,1.122,146.993
+case118,0.2,always PMU,1.259,153.513
+case118,0.2,always PMU,1.413,160.828
+case118,0.2,always PMU,1.585,169.035
+case118,0.2,always PMU,1.778,178.244
+case118,0.2,always PMU,1.995,188.576
+case118,0.2,always PMU,2.239,200.17
+case118,0.2,always PMU,2.512,213.178
+case118,0.2,always PMU,2.818,227.773
+case118,0.2,always PMU,3.162,244.149
+case118,0.2,always PMU,3.548,262.523
+case118,0.2,always PMU,3.981,283.139
+case118,0.2,always PMU,4.467,306.27
+case118,0.2,always PMU,5.012,332.225
+case118,0.2,always PMU,5.623,361.346
+case118,0.2,always PMU,6.31,394.02
+case118,0.2,always PMU,7.079,430.681
+case118,0.2,always PMU,7.943,471.816
+case118,0.2,always PMU,8.913,517.969
+case118,0.2,always PMU,10.0,569.754
+case118,0.2,always PMU,11.22,627.858
+case118,0.2,always PMU,12.589,693.052
+case118,0.2,always PMU,14.125,766.201
+case118,0.2,always PMU,15.849,848.275
+case118,0.2,always PMU,17.783,940.364
+case118,0.2,always PMU,19.953,1043.689
+case118,0.2,always PMU,22.387,1159.622
+case118,0.2,always PMU,25.119,1289.7
+case118,0.2,always PMU,28.184,1435.651
+case118,0.2,always PMU,31.623,1599.41
+case118,0.2,always PMU,35.481,1783.152
+case118,0.2,always PMU,39.811,1989.312
+case118,0.2,always PMU,44.668,2220.629
+case118,0.2,always PMU,50.119,2480.17
+case118,0.2,always PMU,56.234,2771.38
+case118,0.2,always PMU,63.096,3098.123
+case118,0.2,always PMU,70.795,3464.734
+case118,0.2,always PMU,79.433,3876.079
+case118,0.2,always PMU,89.125,4337.616
+case118,0.2,always PMU,100.0,4855.469

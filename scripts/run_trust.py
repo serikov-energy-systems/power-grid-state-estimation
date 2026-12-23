@@ -1,4 +1,4 @@
-"""Study v0.2: python scripts/run_trust.py detect|topology|sensitivity case14|case118 [trials]"""
+"""Study v0.2: python scripts/run_trust.py detect|topology|sensitivity|missing|causes|operator case14|case118 [trials]"""
 import json
 import sys
 import time
@@ -151,7 +151,7 @@ def topology(name, per_line=3):
             for q in cand:
                 try:
                     score[q] = without(q).estimate(z, residuals=False)["J"]
-                except (RuntimeError, np.linalg.LinAlgError):
+                except RuntimeError:
                     pass
             best = min(score, key=score.get) if score else -1
             same = lambda q: q >= 0 and {c.f[q], c.t[q]} == {c.f[k], c.t[k]} and abs(c.ys[q] - c.ys[k]) < 1e-9
@@ -162,6 +162,127 @@ def topology(name, per_line=3):
     cols, ok = ["alarm_J", "alarm_rn", "among_candidates", "found", "found_by_largest_residual"], t[t.converged.astype(bool)]
     g = ok[cols].astype(float).groupby(ok.flow_measured).mean().round(3)      # rows without convergence make the columns objects
     g["n"] = ok.groupby("flow_measured").size(); print(name, len(t), "not converged", int((~t.converged.astype(bool)).sum())); print(g.to_string())
+
+
+def missing(name, trials=200):
+    """Lost and late data: least squares on what is left against the neural estimator."""
+    from gridse import degraded as G
+    from gridse.learned import NetworkEstimator, voltage_rmse
+    from gridse.wls import Unobservable
+    s = S.build(name); f = fastwls.Fast(s.model, s.sigma, s.model.state(s.va[S.TRAIN].mean(0), s.vm[S.TRAIN].mean(0)))
+    net = NetworkEstimator(missing_share=.5).fit(s.z[S.TRAIN], s.va[S.TRAIN], s.vm[S.TRAIN], s.model.ref)
+    boot, rows = np.random.default_rng(2), []
+    kinds = [("none", 0, 0)] + [(k, q, 0) for k in ("lost at random", "lost in one area") for q in (.1, .3, .5)] + [("30% of values late", .3, d) for d in (1, 4)]
+    for kind, share, steps in kinds:
+        rng, w, a, same = np.random.default_rng(5), [], [], []
+        for _ in range(trials):
+            i = int(rng.integers(S.TEST.start, S.TEST.stop)); z, here = s.z[i], np.ones(s.z.shape[1], bool)
+            if kind.startswith("lost"):
+                here = G.lost(s, share, "area" in kind, rng)
+            elif steps:
+                z = G.late(s, i, steps, share, rng)
+            va, vm = net.predict(z[None], here[None], s.case.va0[s.model.ref]); a.append(voltage_rmse(va[0], vm[0], s.va[i], s.vm[i]) ** 2)
+            try:
+                e = s.model.voltages(f.estimate(z, residuals=False, present=here)["x"]); w.append(voltage_rmse(*e, s.va[i], s.vm[i]) ** 2); same.append(a[-1])
+            except (Unobservable, RuntimeError):
+                pass
+        rows.append({"case": name, "fault": kind, "share": share, "late_steps": steps, "not_observable": 1 - len(w) / trials, "rmse_least_squares": np.sqrt(np.mean(w)) if w else np.nan,
+                     "rmse_network_same_cases": np.sqrt(np.mean(same)) if same else np.nan, "rmse_network_all": np.sqrt(np.mean(a))})
+    t = pd.DataFrame(rows); t.round(5).to_csv(RES / f"missing_{name}.csv", index=False); print(t.round(4).to_string())
+
+
+def causes(name, per_class=400):
+    """Which of four causes: a rule with three numbers against logistic regression, trained on other weeks and lines."""
+    from scipy.sparse.csgraph import connected_components
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+    from gridse import degraded as G, linear, powerflow
+    s, f, part, banks = setup(name, network=False)
+    pmu = next(d for d in banks[0].parts if isinstance(d, D.Pmu)); c = s.case
+    ok = [k for k in range(c.m) if connected_components((linear.adjacency(c, (k,)) > 0).astype(int))[0] == 1 or ((c.f == c.f[k]) & (c.t == c.t[k]) & (np.arange(c.m) != k)).any()]
+    ok = np.random.default_rng(6).permutation(ok); lines = {"train": ok[::2], "test": ok[1::2]}
+    from gridse.measurements import Model
+    models = {}
+    def draw(cause, week, which, rng):
+        i = int(rng.integers(week.start, week.stop)); z, zp, here = s.z[i], s.zp[i], None
+        detail = cause
+        if cause == "communication":
+            q = int(rng.integers(8))
+            if q < 6:
+                here = G.lost(s, (.1, .3, .5)[q % 3], q >= 3, rng); detail = "lost"
+            else:
+                z = G.late(s, i, (1, 4)[q - 6], .3, rng); detail = "late"
+        elif cause == "topology":
+            while True:
+                k = int(rng.choice(lines[which]))
+                try:
+                    r = powerflow.solve(s.loading(i), out=(k,)); break
+                except RuntimeError:
+                    pass
+            m = models.setdefault(k, Model(c, s.model.kind, s.model.index, (k,)))
+            z = m.values(m.state(r["va"], r["vm"])) + s.sigma * rng.standard_normal(len(s.sigma)); zp = G.pmu_without(s, r["va"], r["vm"], k, rng)
+        elif cause == "attack":
+            q = int(rng.integers(5))
+            if q < 3:
+                x = f.estimate(z, residuals=False)["x"]; z = A.coordinated(s, z[None], [x], A.group(s, rng), (.5, 1, 2)[q])[0][0]; detail = "coordinated"
+            elif q == 3:
+                z = s.z[i - S.DAY]; detail = "replay"
+            else:
+                z = A.gross(z[None], s.sigma, 20, rng)[0][0]; detail = "gross error"
+        return G.features(s, f, pmu, z, zp, here), detail
+    data = {}
+    for which, week, seed in (("train", S.CALIB, 7), ("test", S.TEST, 8)):
+        rng = np.random.default_rng(seed); X, y, how = [], [], []
+        for cause in G.CLASSES:
+            for _ in range(per_class):
+                x, d = draw(cause, week, which, rng); X.append(x); y.append(cause); how.append(d)
+        data[which] = np.array(X), np.array(y), np.array(how)
+    X, y, _ = data["train"]; clean = X[y == "clean"]
+    lj, lp = np.quantile(clean[:, 1], .99), np.quantile(clean[:, 2], .99)
+    lr = make_pipeline(StandardScaler(), PolynomialFeatures(2, include_bias=False), StandardScaler(), LogisticRegression(max_iter=5000)).fit(X, y)
+    X, y, how = data["test"]; out = []
+    for m, p in (("rule", np.array([G.rule(x, lj, lp) for x in X])), ("logistic regression", lr.predict(X))):
+        t = pd.crosstab(how, p, normalize="index").reindex(columns=G.CLASSES, fill_value=0)
+        print(name, m, "right", round(float((p == y).mean()), 3)); print(t.round(2).to_string())
+        out.append(t.assign(case=name, method=m, right=float((p == y).mean())))
+    pd.concat(out).rename_axis("truth").round(4).to_csv(RES / f"causes_{name}.csv")
+
+
+def operator(name, seeds=5):
+    """Missed overloads and needless actions when an attacker hides the most loaded line."""
+    from gridse import operator as O, powerflow
+    s, f, part, banks = setup(name); b, every = banks[0], O.limits(s); few = O.monitored(s, f, every); rows = []
+    print("monitored lines", int(np.isfinite(few).sum()), "of", s.case.m, flush=True)
+    for scope, lim, size, seed in ((n, l, z, k) for n, l in (("all lines", every), ("monitored lines", few)) for z in (.1, .2) for k in range(seeds)):
+        rng = np.random.default_rng([9, seed]); starts = O.windows(rng); extra = O.extra_load(starts, size=size)
+        attacked = np.zeros(len(extra), bool)
+        for a in rng.permutation(starts)[:len(starts) // 2]:
+            attacked[a - S.TEST.start:a - S.TEST.start + 24] = True
+        z, zp, true, hidden = [], [], [], []
+        for j, i in enumerate(range(S.TEST.start, S.TEST.stop)):
+            va, vm, zz, pp = s.va[i], s.vm[i], s.z[i], s.zp[i]
+            if extra[j] != 1:
+                r = powerflow.solve(s.loading(i, extra[j])); va, vm = r["va"], r["vm"]
+                zz = s.model.values(s.model.state(va, vm)) + s.sigma * rng.standard_normal(len(s.sigma)); pp = s.pmu.measure(vm * np.exp(1j * va), rng)
+            c = np.zeros(1)
+            if attacked[j]:
+                x = f.estimate(zz, residuals=False)["x"]; c = O.hide(s, x, lim); zz = zz + s.model.values(x + c) - s.model.values(x)
+            z.append(zz); zp.append(pp); true.append(vm * np.exp(1j * va)); hidden.append(np.abs(c).max())
+        first = S.TEST.start
+        w = D.observe(s, f, np.array(z), np.array(zp), first, part(slice(first - 2, first)).x); al = b.alarms(w)
+        volt = np.array([vm * np.exp(1j * va) for va, vm in map(s.model.voltages, w.x)])
+        true, scada, pmu = O.flows(s, np.array(true)), O.flows(s, volt), O.flows(s, w.vp); hidden = np.array(hidden)
+        def switch(a): return np.where(a[:, None], pmu, scada)
+        for mode, seen in (("trust the estimate", scada), ("J, then PMU", switch(al[D.Residual.name])), ("combined, then PMU", switch(al["combined"])), ("always PMU", pmu)):
+            miss, need = O.judge(true, seen, lim)
+            rows.append({"case": name, "lines": scope, "extra_load": size, "seed": seed, "mode": mode, "steps": len(z), "overloaded": int((np.abs(true) > lim).any(1).sum()), "attacked": int((hidden > 0).sum()), "largest_shift_degrees": np.rad2deg(hidden.max()),
+                         "missed": int(miss.sum()), "missed_under_attack": int(miss[hidden > 0].sum()), "needless": int(need.sum()), "alarm_share": float(al["combined"].mean()), "alarm_under_attack": float(al["combined"][hidden > 0].mean()) if (hidden > 0).any() else np.nan})
+    t = pd.DataFrame(rows); t.round(4).to_csv(RES / f"operator_{name}.csv", index=False)
+    g = t.groupby(["lines", "extra_load", "mode"], sort=False)[["steps", "overloaded", "attacked", "missed", "missed_under_attack", "needless"]].sum()
+    for k in ("missed", "needless"):
+        g[f"{k}_per_1000"] = 1000 * g[k] / g.steps
+    print(t.groupby(["lines", "extra_load"])[["largest_shift_degrees", "alarm_share", "alarm_under_attack"]].agg(["mean", "max"]).round(2).to_string()); print(g.round(1).to_string())
 
 
 if __name__ == "__main__":

@@ -80,3 +80,44 @@ def test_smaller_p_value_gives_a_higher_combined_score(small):
     q = np.linspace(0, 2000, 50)
     p = bank.p("J (chi-square)", q)
     assert (np.diff(p) <= 1e-12).all() and (p > 0).all()
+
+
+def test_missing_values_and_loss_of_observability(small):
+    from gridse import degraded as G
+    from gridse.wls import Unobservable
+    s, f, *_ = small
+    here = np.ones(s.z.shape[1], bool)
+    np.testing.assert_allclose(f.estimate(s.z[3], present=here)["x"], f.estimate(s.z[3])["x"], atol=1e-8)
+    here = G.lost(s, .3, True, np.random.default_rng(1))
+    assert here.sum() == 60 - 18
+    few = np.zeros_like(here); few[:20] = True
+    with pytest.raises(Unobservable):
+        f.estimate(s.z[3], present=few)
+
+
+def test_late_values_are_old_values(small):
+    from gridse import degraded as G
+    s = small[0]
+    z = G.late(s, 50, 4, .3, np.random.default_rng(0)); changed = z != s.z[50]
+    assert changed.sum() == 18 and np.array_equal(z[changed], s.z[46][changed])
+
+
+def test_rule_order():
+    from gridse import degraded as G
+    assert [G.rule(np.array(f), 1, 1) for f in ([.1, 9, 9, 0], [0, 9, 9, 0], [0, 0, 9, 0], [0, 0, 0, 0])] == ["communication", "topology", "attack", "clean"]
+
+
+def test_attacker_hides_the_most_loaded_line(small):
+    from gridse import operator as O
+    s, f, *_ = small
+    x = f.estimate(s.z[520])["x"]
+    def look(y):
+        va, vm = s.model.voltages(y)
+        return O.flows(s, vm * np.exp(1j * va))
+    p = np.abs(look(x)); k = int(np.argmax(p)); limit = np.full(s.case.m, 1e3)
+    assert (O.hide(s, x, limit) == 0).all()
+    limit[k] = p[k] / 1.05
+    c = O.hide(s, x, limit)
+    assert abs(look(x + c)[k]) == pytest.approx(.95 * limit[k], rel=1e-6) and (c != 0).sum() == 1
+    miss, need = O.judge(np.array([[2., 0], [0, 0]]), np.array([[0., 0], [0, 2]]), np.ones(2))
+    assert miss.tolist() == [True, False] and need.tolist() == [False, True]

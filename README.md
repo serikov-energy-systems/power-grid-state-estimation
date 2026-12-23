@@ -149,9 +149,61 @@ Re-estimation takes the lines at the five largest residuals, removes one at a ti
 In 3 of 531 cases on the 118-bus system the estimate with the wrong model did not converge; they are not in the table.
 The method assumes that one line status is wrong and all measurements are honest.
 
+**Lost and late data** (`degraded.py`, `results/trust/missing_*.csv`). Values are lost at random or all around one bus, or
+30% of the values are one or four steps old without a time stamp. "Not observable" is the share of cases in which the
+remaining values do not fix the state.
+
+| | 14-bus: not observable | Voltage RMSE, least squares / network | 118-bus: not observable | Voltage RMSE, least squares / network |
+|---|---|---|---|---|
+| Nothing lost | 0% | 0.0025 / 0.0019 | 0% | 0.0027 / 0.0029 |
+| 10% lost at random | 0.5% | 0.0030 / 0.0026 | 26% | 0.0033 / 0.0037 |
+| 30% lost at random | 16% | 0.0126 / 0.0034 | 82% | 0.0100 / 0.0063 |
+| 10% lost in one area | 12% | 0.0118 / 0.0025 | 100% | none / 0.0040 |
+| 30% late by four steps | 0% | 0.0054 / 0.0041 | 0% | 0.0055 / 0.0045 |
+
+Both errors refer to the cases that least squares can solve (118-bus, one area: all cases). The neural estimator of v0.1
+always answers, but it was trained on the first four of the same eight weeks, a favourable setting. A failed regional link
+is much worse than the same number of losses spread over the network.
+
+**What is wrong?** (`results/trust/causes_*.csv`) A rule with three numbers (share of missing values, J, distance to the
+synchrophasors) names the cause: clean, communication, network model or attack. It is right in 86% of the cases on both
+networks. Logistic regression on the same three numbers, trained on other weeks and other lines, reaches 82% (14-bus) and
+87% (118-bus): learning adds nothing here. Two errors are built in: a gross error looks like a wrong line, and late data
+without a time stamp are mostly called clean (14-bus, 68%) or a wrong line (118-bus, 57%).
+
+**What does it mean for a decision?** (`operator.py`, `results/trust/operator_*.csv`) An operator acts when a line looks
+overloaded. The attacker moves one angle so that the most loaded line seems to be at 95% of its limit. In twelve windows of
+six hours the load is higher, half of the windows are attacked. Limits are assumed: 1.05 times the 99.5th percentile of the
+flow in the training weeks, at least 0.1 p.u.
+
+| Per 1,000 steps: missed overloads / needless actions | 14-bus, load +20% | 118-bus, load +10% | 118-bus, load +20% |
+|---|---|---|---|
+| Trust the estimate | 24.0 / 13.7 | 8.4 / 8.6 | 49.7 / 51.5 |
+| J, on alarm use the synchrophasors | 24.0 / 13.5 | 8.4 / 9.3 | 49.9 / 51.9 |
+| Combination, on alarm use the synchrophasors | 13.4 / 16.1 | 5.4 / 10.8 | 47.8 / 61.6 |
+| Always use the synchrophasors | 14.3 / 20.7 | 4.1 / 52.5 | 47.6 / 93.6 |
+
+![Expected cost](figures/trust_cost.png)
+
+- The J test does not help the operator at all, because this attack is built to pass it.
+- The combination avoids 44% of the missed overloads on the 14-bus system and 36% on the 118-bus system with 10% more
+  load. With 20% more load on the 118-bus system it avoids only 4%, and it pays only if a miss costs more than about five
+  needless actions: many lines are then slightly above their limit at once, and no estimate shows all of them.
+- Always using the synchrophasors is the simple alternative. It misses about as few overloads but acts without need more
+  often, because the smallest observable set of units is noisy.
+- Small attacks are enough when the overload is small. The shift needed was 0.8 degrees (14-bus) and 1.8 degrees (118-bus)
+  in the mean of the largest values with 20% more load, but only 0.5 degrees with 10% (118-bus).
+
+Two choices were made after the first run and are therefore stated here. The planned load of +10% gave two overloaded steps
+on the monitored lines of the 14-bus system, so +20% was added. And on small lines the error of the estimate is as large as
+the limit itself, so the table uses only lines whose flow error in the training weeks is below 2% of the limit (10 of 20 and
+126 of 186). The results for all lines are in the same files; there the 118-bus operator would act without need in three
+of four steps.
+
 **Limits of v0.2.** The noise is Gaussian and its size is known; the detectors were trained on the same kind of data they
-are tested on; the attacker does not adapt to the detectors; the network model is exact except for the one line. Delayed
-and missing data and the effect of false data on an operator's decision are not studied yet.
+are tested on; the attacker does not adapt to the detectors; the network model is exact except for the one line. After an
+alarm the forecast detectors go on from their own forecast and can stay in alarm after the attack is over: with 20% more
+load the combination raised an alarm in 33% (14-bus) and 23% (118-bus) of all steps. There is no test bed.
 
 ## Code
 
@@ -161,7 +213,7 @@ and missing data and the effect of false data on an operator's decision are not 
 | `measurements.py`, `wls.py` | Measurement model with analytic Jacobian, estimation, observability, chi-square test, normalised residuals, least absolute value |
 | `linear.py`, `stability.py`, `learned.py` | PMU placement (integer programme), linear estimator, L-index with uncertainty, neural estimator |
 | `dynamics.py`, `control.py` | ODE and DAE simulation, critical clearing time, extended Kalman filter, model predictive control |
-| `series.py`, `fastwls.py`, `attacks.py`, `detectors.py` | v0.2: eight weeks of states and measurements, fast repeated estimation, corrupted data, detectors |
+| `series.py`, `fastwls.py`, `attacks.py`, `detectors.py`, `degraded.py`, `operator.py` | v0.2: eight weeks of states and measurements, fast repeated estimation, corrupted, lost and late data, detectors, operator |
 | `screening.py`, `cpp/screen.cpp` | Python reference and the C++ kernel (OpenMP, MPI) |
 
 ## Run
@@ -173,11 +225,14 @@ python scripts/run_all.py                         # about 25 minutes, results/ a
 python scripts/screening_study.py prepare
 bash scripts/run_screening.sh data/screen_case118.bin    # Linux or WSL with g++ and OpenMPI
 python scripts/screening_study.py analyse
-pip install -e ".[ml]"                            # v0.2: detect, topology or sensitivity; case14 or case118
+pip install -e ".[ml]"                            # v0.2 in parts, case14 or case118
 python scripts/run_trust.py detect case14 100     # 118-bus: 60 attacks each, about 15 minutes
 python scripts/run_trust.py topology case118 3
 python scripts/run_trust.py sensitivity case118 40
-python scripts/trust_figure.py
+python scripts/run_trust.py missing case118 200
+python scripts/run_trust.py causes case118 200
+python scripts/run_trust.py operator case118 4
+python scripts/trust_figure.py && python scripts/trust_cost.py
 ```
 
 ## Limitations

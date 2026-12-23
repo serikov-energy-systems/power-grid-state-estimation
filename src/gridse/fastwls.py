@@ -9,6 +9,7 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve, solve_triangular
 
 from . import measurements as ms
+from .wls import Unobservable
 
 
 class Fast:
@@ -48,16 +49,26 @@ class Fast:
                 jac[w, :n - 1], jac[w, n - 1:] = da[j][:, a], dm[j]
         return h, jac
 
-    def estimate(self, z: np.ndarray, x: np.ndarray | None = None, tol: float = 1e-7, max_iter: int = 30, residuals: bool = True) -> dict:
-        x = (self.start if x is None else x).copy()
+    def estimate(self, z: np.ndarray, x: np.ndarray | None = None, tol: float = 1e-7, max_iter: int = 30, residuals: bool = True, present: np.ndarray | None = None) -> dict:
+        """present: mask of the values that arrived. Raises Unobservable when they do not fix the state."""
+        w = slice(None) if present is None else np.flatnonzero(present)
+        sigma = self.sigma[w]
+        x, first = (self.start if x is None else x).copy(), True
         for _ in range(max_iter):
             h, jac = self.evaluate(x)
-            a = jac / self.sigma[:, None]
-            g = cho_factor(a.T @ a, lower=True, check_finite=False)
-            dx = cho_solve(g, a.T @ ((z - h) / self.sigma), check_finite=False)
+            h, a = h[w], jac[w] / sigma[:, None]
+            if present is not None and first:
+                if len(h) < a.shape[1] or np.linalg.matrix_rank(a, tol=1e-6 * np.linalg.norm(a, 2)) < a.shape[1]:
+                    raise Unobservable("the remaining measurements do not fix the state")
+                first = False
+            try:
+                g = cho_factor(a.T @ a, lower=True, check_finite=False)
+            except np.linalg.LinAlgError as err:
+                raise Unobservable("the measurements fix the state too weakly for the normal equations") from err
+            dx = cho_solve(g, a.T @ ((z[w] - h) / sigma), check_finite=False)
             x += dx
             if np.abs(dx).max() < tol:
-                r = (z - self.m.values(x)) / self.sigma
+                r = (z[w] - self.m.values(x)[w]) / sigma
                 out = {"x": x, "r": r, "J": float(r @ r)}
                 if residuals:
                     omega = 1 - (solve_triangular(g[0], a.T, lower=True, check_finite=False) ** 2).sum(0)

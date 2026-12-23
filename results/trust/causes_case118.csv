@@ -1,0 +1,15 @@
+truth,clean,communication,topology,attack,case,method,right
+clean,0.96,0.0,0.03,0.01,case118,rule,0.8625
+coordinated,0.0084,0.0,0.0168,0.9748,case118,rule,0.8625
+gross error,0.0,0.0,0.9211,0.0789,case118,rule,0.8625
+late,0.3889,0.0,0.5741,0.037,case118,rule,0.8625
+lost,0.0,1.0,0.0,0.0,case118,rule,0.8625
+replay,0.0,0.0,0.0,1.0,case118,rule,0.8625
+topology,0.025,0.0,0.95,0.025,case118,rule,0.8625
+clean,1.0,0.0,0.0,0.0,case118,logistic regression,0.8675
+coordinated,0.0084,0.0,0.0,0.9916,case118,logistic regression,0.8675
+gross error,0.0263,0.4211,0.1053,0.4474,case118,logistic regression,0.8675
+late,0.5556,0.0185,0.2963,0.1296,case118,logistic regression,0.8675
+lost,0.0,0.9932,0.0,0.0068,case118,logistic regression,0.8675
+replay,0.0,0.0,0.0,1.0,case118,logistic regression,0.8675
+topology,0.035,0.025,0.85,0.09,case118,logistic regression,0.8675

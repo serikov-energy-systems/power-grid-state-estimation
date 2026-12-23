@@ -1,0 +1,10 @@
+case,fault,share,late_steps,not_observable,rmse_least_squares,rmse_network_same_cases,rmse_network_all
+case14,none,0.0,0,0.0,0.00252,0.0019,0.0019
+case14,lost at random,0.1,0,0.005,0.00301,0.00261,0.0026
+case14,lost at random,0.3,0,0.16,0.01263,0.00341,0.00345
+case14,lost at random,0.5,0,0.76,0.35248,0.00408,0.00434
+case14,lost in one area,0.1,0,0.12,0.01184,0.00248,0.00243
+case14,lost in one area,0.3,0,0.875,0.13923,0.00379,0.00366
+case14,lost in one area,0.5,0,1.0,,,0.00748
+case14,30% of values late,0.3,1,0.0,0.00271,0.00197,0.00197
+case14,30% of values late,0.3,4,0.0,0.00542,0.0041,0.0041
