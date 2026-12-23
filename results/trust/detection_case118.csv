@@ -1,0 +1,127 @@
+case,attack,strength,steps,detector,share_of_steps,low,high,found,found_low,found_high,chance,median_minutes,changed_values,largest_change_of_J_pct
+case118,gross error,5 sigma,1,J (chi-square),0.0667,0.0167,0.1333,0.0667,0.0167,0.1333,0.01,0.0,1.0,14.0366
+case118,gross error,5 sigma,1,largest normalised residual,0.4,0.2833,0.5167,0.4,0.2667,0.5333,0.01,0.0,1.0,14.0366
+case118,gross error,5 sigma,1,comparison with PMU,0.0333,0.0,0.0833,0.0333,0.0,0.0833,0.01,0.0,1.0,14.0366
+case118,gross error,5 sigma,1,forecast: last step,0.0,0.0,0.0,0.0,0.0,0.0,0.01,,1.0,14.0366
+case118,gross error,5 sigma,1,forecast: ridge,0.0,0.0,0.0,0.0,0.0,0.0,0.01,,1.0,14.0366
+case118,gross error,5 sigma,1,autoencoder,0.0167,0.0,0.0444,0.0167,0.0,0.0444,0.01,0.0,1.0,14.0366
+case118,gross error,5 sigma,1,combined,0.3333,0.2167,0.45,0.3333,0.2167,0.45,0.01,0.0,1.0,14.0366
+case118,gross error,10 sigma,1,J (chi-square),0.6,0.4667,0.7167,0.6,0.4833,0.7333,0.01,0.0,1.0,38.4921
+case118,gross error,10 sigma,1,largest normalised residual,0.95,0.8996,1.0,0.95,0.9,1.0,0.01,0.0,1.0,38.4921
+case118,gross error,10 sigma,1,comparison with PMU,0.0667,0.0167,0.1333,0.0667,0.0167,0.1333,0.01,0.0,1.0,38.4921
+case118,gross error,10 sigma,1,forecast: last step,0.0667,0.0167,0.1337,0.0667,0.0167,0.1333,0.01,0.0,1.0,38.4921
+case118,gross error,10 sigma,1,forecast: ridge,0.0333,0.0,0.0833,0.0333,0.0,0.0833,0.01,0.0,1.0,38.4921
+case118,gross error,10 sigma,1,autoencoder,0.3278,0.2221,0.4444,0.3278,0.2167,0.4389,0.01,0.0,1.0,38.4921
+case118,gross error,10 sigma,1,combined,0.95,0.8833,1.0,0.95,0.8833,1.0,0.01,0.0,1.0,38.4921
+case118,gross error,20 sigma,1,J (chi-square),0.9667,0.9167,1.0,0.9667,0.9167,1.0,0.01,0.0,1.0,151.5228
+case118,gross error,20 sigma,1,largest normalised residual,0.9833,0.95,1.0,0.9833,0.95,1.0,0.01,0.0,1.0,151.5228
+case118,gross error,20 sigma,1,comparison with PMU,0.6,0.4833,0.7167,0.6,0.4833,0.7167,0.01,0.0,1.0,151.5228
+case118,gross error,20 sigma,1,forecast: last step,0.4667,0.3333,0.5833,0.4667,0.3333,0.6,0.01,0.0,1.0,151.5228
+case118,gross error,20 sigma,1,forecast: ridge,0.4667,0.3333,0.5833,0.4667,0.3333,0.5833,0.01,0.0,1.0,151.5228
+case118,gross error,20 sigma,1,autoencoder,0.5444,0.4222,0.6667,0.5444,0.4222,0.6722,0.01,0.0,1.0,151.5228
+case118,gross error,20 sigma,1,combined,1.0,1.0,1.0,1.0,1.0,1.0,0.01,0.0,1.0,151.5228
+case118,coordinated,0.1 degrees,16,J (chi-square),0.0135,0.0073,0.0208,0.2,0.1,0.3,0.1485,120.0,26.8667,0.0001
+case118,coordinated,0.1 degrees,16,largest normalised residual,0.0073,0.0021,0.0135,0.1,0.0333,0.1833,0.1485,180.0,26.8667,0.0001
+case118,coordinated,0.1 degrees,16,comparison with PMU,0.6865,0.5885,0.7781,0.95,0.8833,1.0,0.1485,0.0,26.8667,0.0001
+case118,coordinated,0.1 degrees,16,forecast: last step,0.0417,0.0333,0.051,0.6167,0.5,0.7333,0.1485,0.0,26.8667,0.0001
+case118,coordinated,0.1 degrees,16,forecast: ridge,0.0417,0.0333,0.051,0.6167,0.4833,0.7333,0.1485,0.0,26.8667,0.0001
+case118,coordinated,0.1 degrees,16,autoencoder,0.3635,0.2611,0.4712,0.6556,0.5444,0.7667,0.1485,0.0,26.8667,0.0001
+case118,coordinated,0.1 degrees,16,combined,0.6184,0.5062,0.7237,0.8889,0.8054,0.9667,0.1485,0.0,26.8667,0.0001
+case118,coordinated,0.5 degrees,16,J (chi-square),0.0167,0.0083,0.026,0.2167,0.1167,0.3171,0.1485,75.0,26.8333,0.0053
+case118,coordinated,0.5 degrees,16,largest normalised residual,0.0073,0.0021,0.0135,0.1,0.0333,0.1833,0.1485,82.5,26.8333,0.0053
+case118,coordinated,0.5 degrees,16,comparison with PMU,0.9708,0.926,0.9979,0.9833,0.95,1.0,0.1485,0.0,26.8333,0.0053
+case118,coordinated,0.5 degrees,16,forecast: last step,0.1917,0.1167,0.2823,0.9667,0.9167,1.0,0.1485,0.0,26.8333,0.0053
+case118,coordinated,0.5 degrees,16,forecast: ridge,0.4021,0.2989,0.5261,0.9667,0.9167,1.0,0.1485,0.0,26.8333,0.0053
+case118,coordinated,0.5 degrees,16,autoencoder,0.9462,0.8854,0.9906,0.9778,0.9444,1.0,0.1485,0.0,26.8333,0.0053
+case118,coordinated,0.5 degrees,16,combined,0.9771,0.9458,0.999,1.0,1.0,1.0,0.1485,0.0,26.8333,0.0053
+case118,coordinated,1 degrees,16,J (chi-square),0.0167,0.0094,0.024,0.25,0.15,0.3667,0.1485,90.0,28.7833,0.014
+case118,coordinated,1 degrees,16,largest normalised residual,0.0083,0.0031,0.0146,0.1167,0.05,0.2,0.1485,120.0,28.7833,0.014
+case118,coordinated,1 degrees,16,comparison with PMU,0.9979,0.9938,1.0,1.0,1.0,1.0,0.1485,0.0,28.7833,0.014
+case118,coordinated,1 degrees,16,forecast: last step,0.8667,0.7718,0.9438,1.0,1.0,1.0,0.1485,0.0,28.7833,0.014
+case118,coordinated,1 degrees,16,forecast: ridge,0.9073,0.8292,0.9698,1.0,1.0,1.0,0.1485,0.0,28.7833,0.014
+case118,coordinated,1 degrees,16,autoencoder,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,28.7833,0.014
+case118,coordinated,1 degrees,16,combined,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,28.7833,0.014
+case118,coordinated,2 degrees,16,J (chi-square),0.0062,0.0021,0.0115,0.1,0.0333,0.1833,0.1485,90.0,26.3833,0.0465
+case118,coordinated,2 degrees,16,largest normalised residual,0.0031,0.0,0.0062,0.05,0.0,0.1167,0.1485,90.0,26.3833,0.0465
+case118,coordinated,2 degrees,16,comparison with PMU,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,26.3833,0.0465
+case118,coordinated,2 degrees,16,forecast: last step,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,26.3833,0.0465
+case118,coordinated,2 degrees,16,forecast: ridge,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,26.3833,0.0465
+case118,coordinated,2 degrees,16,autoencoder,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,26.3833,0.0465
+case118,coordinated,2 degrees,16,combined,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,26.3833,0.0465
+case118,"coordinated, slow",to 1 degree in 4 h,16,J (chi-square),0.0146,0.0073,0.0219,0.2167,0.1167,0.3333,0.1485,120.0,23.9667,0.0058
+case118,"coordinated, slow",to 1 degree in 4 h,16,largest normalised residual,0.0094,0.0031,0.0177,0.1167,0.0333,0.2,0.1485,90.0,23.9667,0.0058
+case118,"coordinated, slow",to 1 degree in 4 h,16,comparison with PMU,0.8885,0.8469,0.9271,1.0,1.0,1.0,0.1485,15.0,23.9667,0.0058
+case118,"coordinated, slow",to 1 degree in 4 h,16,forecast: last step,0.1073,0.074,0.1438,0.6333,0.5167,0.75,0.1485,30.0,23.9667,0.0058
+case118,"coordinated, slow",to 1 degree in 4 h,16,forecast: ridge,0.15,0.1062,0.1948,0.6833,0.5667,0.8,0.1485,30.0,23.9667,0.0058
+case118,"coordinated, slow",to 1 degree in 4 h,16,autoencoder,0.8163,0.7531,0.8688,0.9667,0.9167,1.0,0.1485,15.0,23.9667,0.0058
+case118,"coordinated, slow",to 1 degree in 4 h,16,combined,0.8847,0.8483,0.9195,1.0,1.0,1.0,0.1485,15.0,23.9667,0.0058
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,J (chi-square),0.0208,0.0115,0.0323,0.2667,0.1667,0.3833,0.1485,82.5,24.9333,0.0002
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,largest normalised residual,0.0073,0.0021,0.0135,0.1,0.0333,0.1833,0.1485,135.0,24.9333,0.0002
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,comparison with PMU,0.5229,0.4594,0.5823,0.95,0.8996,1.0,0.1485,75.0,24.9333,0.0002
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,forecast: last step,0.0104,0.0052,0.0167,0.1667,0.0833,0.2667,0.1485,165.0,24.9333,0.0002
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,forecast: ridge,0.0094,0.0042,0.0146,0.15,0.0667,0.25,0.1485,165.0,24.9333,0.0002
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,autoencoder,0.2878,0.217,0.3675,0.7278,0.6222,0.8224,0.1485,135.0,24.9333,0.0002
+case118,"coordinated, slow",to 0.2 degrees in 4 h,16,combined,0.4826,0.417,0.5497,0.9333,0.8667,0.9833,0.1485,90.0,24.9333,0.0002
+case118,replay,1 h,4,J (chi-square),0.025,0.0042,0.0459,0.0833,0.0167,0.15,0.0394,30.0,573.0,28.7668
+case118,replay,1 h,4,largest normalised residual,0.0083,0.0,0.0208,0.0333,0.0,0.0833,0.0394,15.0,573.0,28.7668
+case118,replay,1 h,4,comparison with PMU,1.0,1.0,1.0,1.0,1.0,1.0,0.0394,0.0,573.0,28.7668
+case118,replay,1 h,4,forecast: last step,0.2542,0.25,0.2625,1.0,1.0,1.0,0.0394,0.0,573.0,28.7668
+case118,replay,1 h,4,forecast: ridge,0.3375,0.2917,0.3917,1.0,1.0,1.0,0.0394,0.0,573.0,28.7668
+case118,replay,1 h,4,autoencoder,0.0014,0.0,0.0042,0.0056,0.0,0.0167,0.0394,30.0,573.0,28.7668
+case118,replay,1 h,4,combined,1.0,1.0,1.0,1.0,1.0,1.0,0.0394,0.0,573.0,28.7668
+case118,replay,4 h,16,J (chi-square),0.0135,0.0073,0.0198,0.2167,0.1167,0.3333,0.1485,105.0,573.0,47.4464
+case118,replay,4 h,16,largest normalised residual,0.0135,0.0073,0.0219,0.2,0.1,0.3167,0.1485,112.5,573.0,47.4464
+case118,replay,4 h,16,comparison with PMU,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,573.0,47.4464
+case118,replay,4 h,16,forecast: last step,0.0646,0.0625,0.0677,1.0,1.0,1.0,0.1485,0.0,573.0,47.4464
+case118,replay,4 h,16,forecast: ridge,0.076,0.0698,0.0823,1.0,1.0,1.0,0.1485,0.0,573.0,47.4464
+case118,replay,4 h,16,autoencoder,0.0024,0.001,0.0045,0.0389,0.0167,0.0667,0.1485,105.0,573.0,47.4464
+case118,replay,4 h,16,combined,1.0,1.0,1.0,1.0,1.0,1.0,0.1485,0.0,573.0,47.4464
+case118,replay,12 h,48,J (chi-square),0.0142,0.0104,0.0184,0.5333,0.4167,0.6667,0.3827,352.5,573.0,47.4464
+case118,replay,12 h,48,largest normalised residual,0.0087,0.0052,0.0122,0.3333,0.2,0.45,0.3827,270.0,573.0,47.4464
+case118,replay,12 h,48,comparison with PMU,1.0,1.0,1.0,1.0,1.0,1.0,0.3827,0.0,573.0,47.4464
+case118,replay,12 h,48,forecast: last step,0.0253,0.0236,0.0274,1.0,1.0,1.0,0.3827,0.0,573.0,47.4464
+case118,replay,12 h,48,forecast: ridge,0.0274,0.025,0.0302,1.0,1.0,1.0,0.3827,0.0,573.0,47.4464
+case118,replay,12 h,48,autoencoder,0.0036,0.002,0.0053,0.1556,0.0833,0.239,0.3827,285.0,573.0,47.4464
+case118,replay,12 h,48,combined,1.0,1.0,1.0,1.0,1.0,1.0,0.3827,0.0,573.0,47.4464
+case118,frozen,5% for 1 h,4,J (chi-square),0.25,0.1792,0.3125,0.5333,0.4167,0.6667,0.0394,30.0,29.0,272.4578
+case118,frozen,5% for 1 h,4,largest normalised residual,0.3583,0.2667,0.4458,0.6,0.4829,0.7167,0.0394,15.0,29.0,272.4578
+case118,frozen,5% for 1 h,4,comparison with PMU,0.2,0.1333,0.2668,0.4333,0.3,0.5667,0.0394,22.5,29.0,272.4578
+case118,frozen,5% for 1 h,4,forecast: last step,0.0083,0.0,0.0208,0.0333,0.0,0.0833,0.0394,22.5,29.0,272.4578
+case118,frozen,5% for 1 h,4,forecast: ridge,0.0083,0.0,0.0208,0.0333,0.0,0.0833,0.0394,22.5,29.0,272.4578
+case118,frozen,5% for 1 h,4,autoencoder,0.0042,0.0,0.0111,0.0167,0.0,0.05,0.0394,0.0,29.0,272.4578
+case118,frozen,5% for 1 h,4,combined,0.3431,0.2624,0.4319,0.5833,0.4663,0.7,0.0394,15.0,29.0,272.4578
+case118,frozen,5% for 4 h,16,J (chi-square),0.601,0.5375,0.6552,0.9833,0.95,1.0,0.1485,45.0,29.0,3436.6332
+case118,frozen,5% for 4 h,16,largest normalised residual,0.6865,0.6229,0.7427,1.0,1.0,1.0,0.1485,37.5,29.0,3436.6332
+case118,frozen,5% for 4 h,16,comparison with PMU,0.4958,0.426,0.5698,0.9333,0.8667,0.9833,0.1485,60.0,29.0,3436.6332
+case118,frozen,5% for 4 h,16,forecast: last step,0.0083,0.0021,0.0167,0.1,0.0333,0.1833,0.1485,165.0,29.0,3436.6332
+case118,frozen,5% for 4 h,16,forecast: ridge,0.0083,0.0021,0.0156,0.1,0.0333,0.1833,0.1485,165.0,29.0,3436.6332
+case118,frozen,5% for 4 h,16,autoencoder,0.0153,0.0049,0.0292,0.1333,0.0556,0.2167,0.1485,150.0,29.0,3436.6332
+case118,frozen,5% for 4 h,16,combined,0.6812,0.6135,0.7365,0.9833,0.95,1.0,0.1485,45.0,29.0,3436.6332
+case118,frozen,20% for 1 h,4,J (chi-square),0.5167,0.4292,0.6042,0.7833,0.6833,0.8833,0.0394,15.0,115.0,1085.1785
+case118,frozen,20% for 1 h,4,largest normalised residual,0.5292,0.4417,0.6208,0.8167,0.7167,0.9,0.0394,15.0,115.0,1085.1785
+case118,frozen,20% for 1 h,4,comparison with PMU,0.5167,0.4292,0.5958,0.85,0.75,0.9333,0.0394,15.0,115.0,1085.1785
+case118,frozen,20% for 1 h,4,forecast: last step,0.0125,0.0,0.0251,0.05,0.0,0.1167,0.0394,15.0,115.0,1085.1785
+case118,frozen,20% for 1 h,4,forecast: ridge,0.0167,0.0042,0.0333,0.0667,0.0167,0.1333,0.0394,30.0,115.0,1085.1785
+case118,frozen,20% for 1 h,4,autoencoder,0.0125,0.0,0.0278,0.0444,0.0,0.1,0.0394,45.0,115.0,1085.1785
+case118,frozen,20% for 1 h,4,combined,0.5347,0.4486,0.6125,0.8389,0.7444,0.9333,0.0394,15.0,115.0,1085.1785
+case118,frozen,20% for 4 h,16,J (chi-square),0.799,0.749,0.849,1.0,1.0,1.0,0.1485,30.0,115.0,5080.3025
+case118,frozen,20% for 4 h,16,largest normalised residual,0.8031,0.75,0.8479,1.0,1.0,1.0,0.1485,15.0,115.0,5080.3025
+case118,frozen,20% for 4 h,16,comparison with PMU,0.7906,0.7375,0.8417,1.0,1.0,1.0,0.1485,30.0,115.0,5080.3025
+case118,frozen,20% for 4 h,16,forecast: last step,0.0167,0.0062,0.0292,0.15,0.0667,0.25,0.1485,90.0,115.0,5080.3025
+case118,frozen,20% for 4 h,16,forecast: ridge,0.0208,0.0083,0.0354,0.1667,0.0833,0.2667,0.1485,75.0,115.0,5080.3025
+case118,frozen,20% for 4 h,16,autoencoder,0.1316,0.0844,0.1868,0.4,0.2833,0.5167,0.1485,120.0,115.0,5080.3025
+case118,frozen,20% for 4 h,16,combined,0.8292,0.7823,0.8708,1.0,1.0,1.0,0.1485,15.0,115.0,5080.3025
+case118,frozen,50% for 1 h,4,J (chi-square),0.6375,0.5542,0.7167,0.8667,0.7667,0.95,0.0394,15.0,286.0,979.1242
+case118,frozen,50% for 1 h,4,largest normalised residual,0.6083,0.5124,0.7,0.8333,0.7333,0.9167,0.0394,15.0,286.0,979.1242
+case118,frozen,50% for 1 h,4,comparison with PMU,0.7542,0.6833,0.825,0.9667,0.9167,1.0,0.0394,7.5,286.0,979.1242
+case118,frozen,50% for 1 h,4,forecast: last step,0.0042,0.0,0.0125,0.0167,0.0,0.05,0.0394,45.0,286.0,979.1242
+case118,frozen,50% for 1 h,4,forecast: ridge,0.0042,0.0,0.0125,0.0167,0.0,0.05,0.0394,45.0,286.0,979.1242
+case118,frozen,50% for 1 h,4,autoencoder,0.0069,0.0,0.0167,0.0278,0.0,0.0722,0.0394,45.0,286.0,979.1242
+case118,frozen,50% for 1 h,4,combined,0.7208,0.6458,0.7918,0.9333,0.8667,0.9833,0.0394,15.0,286.0,979.1242
+case118,frozen,50% for 4 h,16,J (chi-square),0.8312,0.7906,0.8677,1.0,1.0,1.0,0.1485,15.0,286.0,12137.3871
+case118,frozen,50% for 4 h,16,largest normalised residual,0.8167,0.7708,0.8573,1.0,1.0,1.0,0.1485,22.5,286.0,12137.3871
+case118,frozen,50% for 4 h,16,comparison with PMU,0.9115,0.8875,0.9333,1.0,1.0,1.0,0.1485,15.0,286.0,12137.3871
+case118,frozen,50% for 4 h,16,forecast: last step,0.0135,0.0062,0.0219,0.1833,0.1,0.2833,0.1485,120.0,286.0,12137.3871
+case118,frozen,50% for 4 h,16,forecast: ridge,0.0167,0.0073,0.0292,0.1833,0.0996,0.2833,0.1485,120.0,286.0,12137.3871
+case118,frozen,50% for 4 h,16,autoencoder,0.2205,0.1545,0.2924,0.5944,0.4722,0.7001,0.1485,135.0,286.0,12137.3871
+case118,frozen,50% for 4 h,16,combined,0.8927,0.8656,0.9167,1.0,1.0,1.0,0.1485,15.0,286.0,12137.3871

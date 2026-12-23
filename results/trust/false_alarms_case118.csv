@@ -1,0 +1,8 @@
+case,detector,false_alarms,low,high,threshold
+case118,J (chi-square),0.01637,0.01114,0.02307,394.42962
+case118,largest normalised residual,0.00818,0.00298,0.01414,4.24331
+case118,comparison with PMU,0.0119,0.00744,0.01786,270.83984
+case118,forecast: last step,0.00818,0.00372,0.01339,243.5915
+case118,forecast: ridge,0.00521,0.00149,0.00967,259.94321
+case118,autoencoder,0.00322,0.00124,0.00521,0.46812
+case118,combined,0.00223,0.0,0.00446,6.22348

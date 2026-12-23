@@ -97,6 +97,62 @@ Laptop with 4 physical cores; dynamic scheduling for threads, a fixed round-robi
 OpenMP results byte for byte. The most critical faults ([results/critical_clearing_times_case118.csv](results/critical_clearing_times_case118.csv))
 allow 29 ms; 122 of 354 allow less than 0.2 s with these assumed machine data.
 
+## v0.2: corrupted data, and what tells the operator that something is wrong
+
+The classical bad data test looks for measurements that contradict each other. A false data set that fits the network
+equations passes it. Version 0.2 asks which other checks find such data, with eight weeks of 15-minute steps on both
+networks (load shape: German load from SMARD, 13 January to 9 March 2025; every bus with its own deviation, assumed 3%,
+AR(1) 0.95). Weeks 1 to 4 train, weeks 5 and 6 set every threshold at the 99th percentile of clean scores, weeks 7 and 8
+are the test. All attacks are simulated.
+
+**Attacks** (`attacks.py`). A gross error in one value; a coordinated change z' = z + h(x + c) - h(x) that shifts the
+angles of a bus and its neighbours, at once or slowly, by an attacker who knows the network and works with an own estimate
+of the state; replay of the same hours of the day before; sensors that freeze. Synchrophasors (4 and 32 units, the
+smallest observable sets) are out of reach of the attacker, except in the sensitivity run.
+
+**Detectors** (`detectors.py`). J and the largest normalised residual; the distance between the SCADA estimate and the
+synchrophasor estimate; two forecasts of the state (last step, ridge) that never learn from a step with an alarm; an
+autoencoder on the measurements (three seeds); and a combination by the smallest p-value.
+
+![Share of steps with an alarm](figures/trust_detection.png)
+
+- **Residual tests are blind to coordinated data, as theory says.** A shift of 2 degrees changes J by less than 0.05% on
+  both networks, and the alarm rate stays at the false alarm rate of 0 to 2%. Replayed data pass as well.
+- **An independent source is the best protection.** The comparison with synchrophasors finds a shift of 0.5 degrees in 97
+  to 100% of the steps and replayed data in 84 to 89% (14-bus) and 100% (118-bus). The autoencoder also finds shifts from
+  0.5 degrees (91 and 95%) but not replay, because the data of yesterday look normal.
+- **Forecasts alone are weak.** They notice a jump, but a shift that grows to 1 degree within four hours is found by the
+  ridge forecast in only 60% (14-bus) and 15% (118-bus) of the steps, and frozen sensors almost never.
+- **What stays hidden.** A shift of 0.1 degrees is found by the combination in 33% and 62% of the steps, 5% frozen sensors
+  for one hour in 5% and 34%.
+- **The combination is the most even choice, not the best everywhere.** It is within a few points of the best single
+  detector in most rows. Its false alarm rate on the test weeks is 1.6% (95% interval 1.0 to 2.2%) and 0.2% (0.0 to 0.4%)
+  instead of the intended 1%.
+- **Captured synchrophasors weaken the check only slightly here.** With 30% of the units (1 of 4, 10 of 32, chosen at
+  random) reporting the false state, the comparison still finds a shift of 1 degree in 94 to 95% of the steps. An attacker
+  who captures exactly the units near the attacked buses was not tested and would do better.
+
+The numbers are shares of steps, because over a window of many steps every detector also alarms by chance: for 12 hours
+the chance is 38%. Intervals, time to the first alarm and the share of attacks found at least once are in
+`results/trust/detection_*.csv`.
+
+**A wrong line status.** A line is out of service but the model still contains it. All lines that do not split the network
+are tested (19 with 20 states each, 177 with 3 states each).
+
+| | 14-bus, flow measured | 14-bus, not measured | 118-bus, flow measured | 118-bus, not measured |
+|---|---|---|---|---|
+| J raises an alarm | 90% | 96% | 96% | 97% |
+| Largest residual points at the line | 56% | 8% | 60% | 9% |
+| Line found by re-estimation | 98% | 96% | 98% | 97% |
+
+Re-estimation takes the lines at the five largest residuals, removes one at a time and keeps the model with the smallest J.
+In 3 of 531 cases on the 118-bus system the estimate with the wrong model did not converge; they are not in the table.
+The method assumes that one line status is wrong and all measurements are honest.
+
+**Limits of v0.2.** The noise is Gaussian and its size is known; the detectors were trained on the same kind of data they
+are tested on; the attacker does not adapt to the detectors; the network model is exact except for the one line. Delayed
+and missing data and the effect of false data on an operator's decision are not studied yet.
+
 ## Code
 
 | File | Content |
@@ -105,6 +161,7 @@ allow 29 ms; 122 of 354 allow less than 0.2 s with these assumed machine data.
 | `measurements.py`, `wls.py` | Measurement model with analytic Jacobian, estimation, observability, chi-square test, normalised residuals, least absolute value |
 | `linear.py`, `stability.py`, `learned.py` | PMU placement (integer programme), linear estimator, L-index with uncertainty, neural estimator |
 | `dynamics.py`, `control.py` | ODE and DAE simulation, critical clearing time, extended Kalman filter, model predictive control |
+| `series.py`, `fastwls.py`, `attacks.py`, `detectors.py` | v0.2: eight weeks of states and measurements, fast repeated estimation, corrupted data, detectors |
 | `screening.py`, `cpp/screen.cpp` | Python reference and the C++ kernel (OpenMP, MPI) |
 
 ## Run
@@ -116,11 +173,16 @@ python scripts/run_all.py                         # about 25 minutes, results/ a
 python scripts/screening_study.py prepare
 bash scripts/run_screening.sh data/screen_case118.bin    # Linux or WSL with g++ and OpenMPI
 python scripts/screening_study.py analyse
+pip install -e ".[ml]"                            # v0.2: detect, topology or sensitivity; case14 or case118
+python scripts/run_trust.py detect case14 100     # 118-bus: 60 attacks each, about 15 minutes
+python scripts/run_trust.py topology case118 3
+python scripts/run_trust.py sensitivity case118 40
+python scripts/trust_figure.py
 ```
 
 ## Limitations
 
-Synthetic measurements with independent Gaussian errors and one gross error at a time (no conforming multiple bad
-data, no topology or parameter errors); the filter and the controller know the post-fault network; classical machine
+Synthetic measurements with independent Gaussian errors; one gross error at a time in v0.1 (coordinated errors and a wrong
+line status only in v0.2, no parameter errors); the filter and the controller know the post-fault network; classical machine
 model without exciters, governors or converter-based generation; positive-sequence, balanced network; single-node
 timings on a laptop, no cluster and no GPU; no hardware in the loop.
