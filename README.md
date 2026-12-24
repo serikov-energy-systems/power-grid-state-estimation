@@ -241,3 +241,5 @@ Synthetic measurements with independent Gaussian errors; one gross error at a ti
 line status only in v0.2, no parameter errors); the filter and the controller know the post-fault network; classical machine
 model without exciters, governors or converter-based generation; positive-sequence, balanced network; single-node
 timings on a laptop, no cluster and no GPU; no hardware in the loop.
+
+Code: MIT licence. Data keep the licences of their sources.
