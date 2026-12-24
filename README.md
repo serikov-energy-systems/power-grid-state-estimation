@@ -142,7 +142,7 @@ are tested (19 with 20 states each, 177 with 3 states each).
 | | 14-bus, flow measured | 14-bus, not measured | 118-bus, flow measured | 118-bus, not measured |
 |---|---|---|---|---|
 | J raises an alarm | 90% | 96% | 96% | 97% |
-| Largest residual points at the line | 56% | 8% | 60% | 9% |
+| Largest residual points at the line | 55% | 8% | 60% | 9% |
 | Line found by re-estimation | 98% | 96% | 98% | 97% |
 
 Re-estimation takes the lines at the five largest residuals, removes one at a time and keeps the model with the smallest J.
